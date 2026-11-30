@@ -276,13 +276,9 @@ pub fn id_read<P: Bmp390Port>(p: P) -> ?DeviceId [hw]
 
 // ── Compensation ─────────────────────────────────────────────────────
 
-// The unsigned 16-bit value at `i` of `b`, low byte first.
-fn u16_at(b: DevBytes, i: Int) -> Int
-    (b[i + 1] as Int << 8) | b[i] as Int
-
 // The signed 16-bit value at `i` of `b`.
 fn s16_at(b: DevBytes, i: Int) -> Int
-    dev_bus.dev_sign_extend(u16_at(b, i), 16)
+    dev_bus.dev_sign_extend(bytes.read_u16_le(b, i), 16)
 
 // The signed 8-bit value at `i` of `b`.
 fn s8_at(b: DevBytes, i: Int) -> Int
@@ -296,15 +292,15 @@ fn s8_at(b: DevBytes, i: Int) -> Int
 // so the conversion is exact.
 pub fn cal_of(b: DevBytes) -> Bmp390Cal
     Bmp390Cal {
-        t1: u16_at(b, 0) as Float * 256.0,
-        t2: u16_at(b, 2) as Float / 1073741824.0,
+        t1: bytes.read_u16_le(b, 0) as Float * 256.0,
+        t2: bytes.read_u16_le(b, 2) as Float / 1073741824.0,
         t3: s8_at(b, 4) as Float / 281474976710656.0,
         p1: (s16_at(b, 5) - 16384) as Float / 1048576.0,
         p2: (s16_at(b, 7) - 16384) as Float / 536870912.0,
         p3: s8_at(b, 9) as Float / 4294967296.0,
         p4: s8_at(b, 10) as Float / 137438953472.0,
-        p5: u16_at(b, 11) as Float * 8.0,
-        p6: u16_at(b, 13) as Float / 64.0,
+        p5: bytes.read_u16_le(b, 11) as Float * 8.0,
+        p6: bytes.read_u16_le(b, 13) as Float / 64.0,
         p7: s8_at(b, 15) as Float / 256.0,
         p8: s8_at(b, 16) as Float / 32768.0,
         p9: s16_at(b, 17) as Float / 281474976710656.0,

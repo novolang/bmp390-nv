@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-11-30
+
+### Changed
+
+- bmp390 calls `bytes.read_u16_le` where it held a private `u16_at`.  No signature and no answer changes.
+- The toolchain floor is 0.26.7, the release in which `bytes.read_u16_le` over a device buffer links the shared reader of its width and order.
+
 ## 0.2.0 — 2026-11-24
 
 The register reads and writes, and the bus set-up, are devices-nv's `RegPort` and `wiring_*` functions, and `Bmp390Port` is smaller by them.  The release depends on devices-nv 0.4.1.
